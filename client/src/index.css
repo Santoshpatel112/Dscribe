@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+
+  /* Light color tokens — DScribe Healthcare SaaS */
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F2EC;
+
+  --text-primary: #14130F;
+  --text-secondary: #57564F;
+  --text-muted: #78776F;
+
+  --accent-primary: #0D9488;
+  --accent-primary-hover: #0F766E;
+  --accent-soft: #F0FDFA;
+  --accent-border: #99F6E4;
+
+  --border-subtle: #E7E5DE;
+  --border-strong: #D5D2C8;
+
+  /* Typography tokens */
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Manrope", "Inter", system-ui, sans-serif;
+
+  /* Spacing & radius tokens */
+  --radius-card: 14px;
+  --radius-control: 10px;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-canvas: #0E1114;
+    --bg-surface: #161A20;
+    --bg-subtle: #1F252E;
+
+    --text-primary: #F3F4F1;
+    --text-secondary: #A6ACB8;
+    --text-muted: #8890A0;
+
+    --accent-primary: #14B8A6;
+    --accent-primary-hover: #0D9488;
+    --accent-soft: rgba(20, 184, 166, 0.14);
+    --accent-border: rgba(20, 184, 166, 0.34);
+
+    --border-subtle: #262C36;
+    --border-strong: #353E4B;
+  }
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg-canvas: #0E1114;
+  --bg-surface: #161A20;
+  --bg-subtle: #1F252E;
+
+  --text-primary: #F3F4F1;
+  --text-secondary: #A6ACB8;
+  --text-muted: #8890A0;
+
+  --accent-primary: #14B8A6;
+  --accent-primary-hover: #0D9488;
+  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-border: rgba(20, 184, 166, 0.34);
+
+  --border-subtle: #262C36;
+  --border-strong: #353E4B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-ui);
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    accent-color: var(--accent-primary);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+
+  /* Accessible high-contrast focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Prevent iOS auto-zoom on form controls while keeping desktop sizes crisp */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: max(1rem, 1em);
+      min-height: 44px;
+    }
+  }
+}
+
+/* Native top-layer modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 17, 21, 0.56);
+  backdrop-filter: blur(2px);
+}
+
+/* Container-aware responsive table wrapper */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+/* Visually hidden helper for screen reader live regions */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Toast popover entry/exit transitions */
+[popover].toast-item {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [popover].toast-item {
+    transition: none;
+  }
+}
